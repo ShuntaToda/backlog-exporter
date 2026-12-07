@@ -2,6 +2,8 @@
 
 Backlog のデータをエクスポートするためのコマンドラインツール
 
+📖 **ドキュメント: https://shuntatoda.github.io/backlog-exporter/**
+
 [![oclif](https://img.shields.io/badge/cli-oclif-brightgreen.svg)](https://oclif.io)
 [![Version](https://img.shields.io/npm/v/backlog-exporter.svg)](https://npmjs.org/package/backlog-exporter)
 [![Downloads/week](https://img.shields.io/npm/dw/backlog-exporter.svg)](https://npmjs.org/package/backlog-exporter)
