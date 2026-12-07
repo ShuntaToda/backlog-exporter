@@ -43,7 +43,7 @@ $ npm install -g backlog-exporter
 $ backlog-exporter COMMAND
 running command...
 $ backlog-exporter (--version)
-backlog-exporter/1.3.0 linux-x64 node-v22.23.3
+backlog-exporter/1.3.0 linux-x64 node-v24.22.3
 $ backlog-exporter --help [COMMAND]
 USAGE
   $ backlog-exporter COMMAND
