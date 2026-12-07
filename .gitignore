@@ -18,3 +18,8 @@ CLAUDE.md
 tsconfig.tsbuildinfo
 
 backlog-export-test
+
+# ドキュメントサイト（VitePress）
+docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist

@@ -8,6 +8,9 @@ const gitignorePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 
 export default [
   includeIgnoreFile(gitignorePath),
+  // docs/ はドキュメントサイト（VitePress）で、依存関係を docs/package.json に分けている。
+  // ルートの npm install では vitepress が入らず import を解決できないため、CLI の lint の対象から外す
+  {ignores: ['docs/']},
   ...oclif,
   prettier,
   {
