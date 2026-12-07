@@ -11,18 +11,32 @@ backlog-exporter update ./backlog-data
 
 ## フラグ
 
-| フラグ                                       | 説明                                                            |
-| -------------------------------------------- | --------------------------------------------------------------- |
-| `-f, --force`                                | 確認を出さずに実行する（cron・CI 向け）                         |
-| `--issuesOnly`                               | 課題だけを更新                                                  |
-| `--wikisOnly`                                | Wiki だけを更新                                                 |
-| `--documentsOnly`                            | ドキュメントだけを更新                                          |
-| `--issueIdOrKey`                             | 指定した課題（キーまたは ID）だけを取り直す                     |
-| `--wikiId`                                   | 指定した Wiki（ID）だけを取り直す                               |
-| `--documentId`                               | 指定したドキュメント（ID）だけを取り直す                        |
-| `-d, --downloadAttachments`                  | 添付ファイルもダウンロード（省略時は設定ファイルの値）          |
-| `--issueKeyFileName` / `--issueKeyFolder`    | 課題の書き出し方を指定（[issue](./issue#ファイル名とフォルダ)） |
-| `--apiKey` / `--domain` / `--projectIdOrKey` | 設定ファイルの値の代わりに使う値                                |
+| フラグ                                       | 説明                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------ |
+| `-f, --force`                                | 確認を出さずに実行する。cron・CI では必須です                            |
+| `--issuesOnly`                               | 課題だけを更新（種類を記録していないフォルダのみ。[注意](#notes)を参照） |
+| `--wikisOnly`                                | Wiki だけを更新（同上）                                                  |
+| `--documentsOnly`                            | ドキュメントだけを更新（同上）                                           |
+| `--issueIdOrKey`                             | 指定した課題（キーまたは ID）だけを取り直す                              |
+| `--wikiId`                                   | 指定した Wiki（ID）だけを取り直す                                        |
+| `--documentId`                               | 指定したドキュメント（ID）だけを取り直す                                 |
+| `-d, --downloadAttachments`                  | 添付ファイルもダウンロード（省略時は設定ファイルの値）                   |
+| `--issueKeyFileName` / `--issueKeyFolder`    | この実行だけ課題の書き出し方を変える（[注意](#format-flags)を参照）      |
+| `--apiKey` / `--domain` / `--projectIdOrKey` | 設定ファイルの値の代わりに使う値                                         |
+
+## 注意 {#notes}
+
+### 確認と cron・CI
+
+`--force` を付けないと、実行前に確認を出します。端末ではない環境（cron・CI など）では確認に答えられないため、何も更新せずに終了します。人がいない環境では必ず `--force` を付けてください。
+
+### 種類だけを更新するフラグ
+
+`all` / `issue` / `wiki` / `document` で作ったフォルダは、`backlog-settings.json` に種類（`folderType`）を記録しています。種類を記録したフォルダでは、`--issuesOnly` などを付けても記録した種類だけを更新します。これらのフラグが効くのは、種類を記録していない古いフォルダだけです。
+
+### 書き出し方のフラグ {#format-flags}
+
+`update` に付けた `--issueKeyFileName` / `--issueKeyFolder` はその実行だけに効き、`backlog-settings.json` には保存しません。`prune` は保存された書き出し方でファイル名を比べるため、`update` だけで書き出し方を変えると、そのあとの `prune` が新しい名前のファイルを「Backlog に無いもの」として消すことがあります。書き出し方を変えるときは `issue` / `all` でエクスポートし直してください。
 
 ## 特定の項目だけを取り直す
 

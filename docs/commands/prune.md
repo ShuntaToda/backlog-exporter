@@ -21,7 +21,7 @@ backlog-exporter prune --force
 実行前に確認を求めます。端末ではない環境（CI・パイプ）では確認できないため、`--force` を付けない限り何も消さずに止まります。
 :::
 
-- 対象は課題・ドキュメント・Wiki のフォルダです（`backlog-settings.json` の `folderType` で判定します）
+- 対象は課題・ドキュメント・Wiki のフォルダです（`backlog-settings.json` の `folderType` で判定します）。種類を記録していないフォルダは、警告を出して飛ばします
 - 削除するのは `.md` ファイルだけです。`backlog-settings.json`・`backlog-update.log`・`.md` 以外のファイルには触れません
 - 対象フォルダの中に**自分で置いた** `.md` ファイルや空のディレクトリも、Backlog に無いものとして削除されます
 - 添付ファイルは、Backlog で削除されていても誤削除を防ぐため残します

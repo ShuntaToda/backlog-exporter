@@ -12,8 +12,9 @@ backlog-exporter は 2 通りの方法で Backlog にアクセスできます。
 コマンドを実行するたびに、次の順で認証情報を探します。
 
 1. `--apiKey` フラグ
-2. 環境変数 `BACKLOG_API_KEY`（`.env` ファイルに書いたものを含む）
-3. `login` で保存した、そのドメインの OAuth のログイン情報
+2. `backlog-settings.json` の `apiKey`（`update` / `prune` のみ。古いバージョンで作ったフォルダに残っている場合）
+3. 環境変数 `BACKLOG_API_KEY`（`.env` ファイルに書いたものを含む）
+4. `login` で保存した、そのドメインの OAuth のログイン情報
 
 API キーが見つかれば、ログイン済みでも API キーが優先されます。OAuth で動いているときは「OAuthのログイン情報を使用します」と表示されます。どれも無い場合は「認証情報が見つかりません」と表示して止まります。
 
@@ -41,7 +42,7 @@ BACKLOG_API_KEY=YOUR_API_KEY
 API キーはあなたのアカウントそのものの権限を持ちます。リポジトリにコミットしたり、人と共有したりしないでください。
 :::
 
-## OAuth 2.0 を使う
+## OAuth 2.0 を使う {#oauth}
 
 API キーの代わりに、OAuth 2.0 でログインして使えます。アプリはあなた自身が Backlog Developer サイトに登録します（backlog-exporter に共通のアプリはありません）。
 
@@ -56,6 +57,6 @@ API キーの代わりに、OAuth 2.0 でログインして使えます。アプ
 知っておくとよいこと：
 
 - アクセストークンは 1 時間で切れますが、実行時に自動で更新します
-- ログイン情報はスペース（ドメイン）ごとに、本人だけが読める権限で保存します。保存先は [環境変数と設定ファイル](../reference/configuration#oauth-のログイン情報の保存先) を見てください
+- ログイン情報はスペース（ドメイン）ごとに、本人だけが読める権限で保存します。保存先は [環境変数と設定ファイル](../reference/configuration#oauth-credentials) を見てください
 - Backlog の OAuth には権限を絞る仕組み（スコープ）がないため、トークンではログインしたユーザー本人と同じ操作ができます。backlog-exporter が行うのは読み取りだけです
 - 消すときは `backlog-exporter logout --domain example.backlog.jp` を実行します

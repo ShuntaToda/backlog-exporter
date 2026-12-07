@@ -17,7 +17,7 @@ backlog-exporter prune ./backlog-data
 
 - `update` は指定したディレクトリの下にある `backlog-settings.json` を探し、見つかったフォルダごとに前回の実行（`lastUpdated`）以降に更新された項目を取り直します
 - `update` は追加・上書きだけを行います。Backlog で削除・移動されたファイルはローカルに残るため、揃えたいときは `prune` を実行します
-- `update` と `prune` は実行前に確認を求めます。cron や CI のように人がいない環境では `--force` を付けてください
+- `update` と `prune` は実行前に確認を求めます。cron や CI のように人がいない環境では、`--force` を付けないと何もせずに終わります
 
 ## cron で毎朝更新する例
 

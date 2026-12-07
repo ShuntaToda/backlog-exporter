@@ -8,10 +8,10 @@ on:
     paths: ['docs/**', '.github/workflows/docs.yml']
   workflow_dispatch:
 
-# 同じブランチで続けて push されたときは、古いデプロイを待たずに新しいほうだけを出す
+# PR は新しい push で古いビルドを止める。main は Pages へのデプロイの途中で止めないよう、順に流す
 concurrency:
   group: docs-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           # VitePress の「最終更新」は git の履歴から作るため
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -33,7 +34,7 @@ jobs:
           cache-dependency-path: docs/package-lock.json
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:
           path: docs/.vitepress/dist

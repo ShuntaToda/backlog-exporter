@@ -2,14 +2,14 @@
 
 ## 環境変数
 
-| 環境変数                      | 使うコマンド                                                | 説明                                                                     |
-| ----------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `BACKLOG_API_KEY`             | エクスポート・`update`・`prune`                             | API キー。`--apiKey` を付けないときに使います                            |
-| `BACKLOG_OAUTH_CLIENT_ID`     | `login`                                                     | 登録したアプリの Client ID                                               |
-| `BACKLOG_OAUTH_CLIENT_SECRET` | `login`、`--no-saveClientSecret` のときはトークンの更新でも | 登録したアプリの Client Secret                                           |
-| `BACKLOG_OAUTH_REDIRECT_URI`  | `login`                                                     | アプリに登録した Redirect URI（既定値 `http://localhost:5033/callback`） |
-| `BACKLOG_EXPORTER_CONFIG_DIR` | すべて                                                      | ログイン情報の保存先のフォルダを変える                                   |
-| `XDG_CONFIG_HOME`             | すべて                                                      | 設定されていれば `$XDG_CONFIG_HOME/backlog-exporter` に保存する          |
+| 環境変数                      | 使うコマンド                    | 説明                                                                                                                                       |
+| ----------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `BACKLOG_API_KEY`             | エクスポート・`update`・`prune` | API キー。`--apiKey` を付けないときに使います                                                                                              |
+| `BACKLOG_OAUTH_CLIENT_ID`     | `login`                         | 登録したアプリの Client ID                                                                                                                 |
+| `BACKLOG_OAUTH_CLIENT_SECRET` | `login`・トークンの更新         | 登録したアプリの Client Secret。トークンの更新では、設定されていれば保存した Secret より優先します（`--no-saveClientSecret` のときは必須） |
+| `BACKLOG_OAUTH_REDIRECT_URI`  | `login`                         | アプリに登録した Redirect URI（既定値 `http://localhost:5033/callback`）                                                                   |
+| `BACKLOG_EXPORTER_CONFIG_DIR` | すべて                          | ログイン情報の保存先のフォルダを変える                                                                                                     |
+| `XDG_CONFIG_HOME`             | すべて                          | 設定されていれば `$XDG_CONFIG_HOME/backlog-exporter` に保存する                                                                            |
 
 ### .env ファイル
 
@@ -38,13 +38,13 @@ BACKLOG_API_KEY=YOUR_API_KEY
 | `downloadAttachments`                 | 添付ファイルをダウンロードするか                                      |
 | `issueKeyFileName` / `issueKeyFolder` | 課題の書き出し方                                                      |
 
-API キーと OAuth のトークンはこのファイルに保存しません。エクスポート先を Git で管理してもかまいません。
+API キーと OAuth のトークンはこのファイルに保存しません（古いバージョンで作ったファイルに `apiKey` が残っている場合、`update` / `prune` はそれを環境変数より優先して使います）。エクスポート先を Git で管理してもかまいません。
 
 同じフォルダには、取得・削除の記録 `backlog-update.log` も書き出します。
 
-## OAuth のログイン情報の保存先
+## OAuth のログイン情報の保存先 {#oauth-credentials}
 
-`login` で保存したログイン情報は、スペース（ドメイン）ごとに 1 つのファイルになります。ファイルは本人だけが読み書きできる権限（`600`）、フォルダは `700` にします。
+`login` で保存したログイン情報は、スペース（ドメイン）ごとに 1 つのファイルになります。macOS / Linux では、ファイルを本人だけが読み書きできる権限（`600`）、フォルダを `700` にします。Windows ではこの権限の指定は効かないため、ユーザーごとの `%LOCALAPPDATA%` の下に置いています。
 
 | 条件                                 | 保存先                                                    |
 | ------------------------------------ | --------------------------------------------------------- |

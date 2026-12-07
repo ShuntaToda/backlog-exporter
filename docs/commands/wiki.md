@@ -10,7 +10,7 @@ backlog-exporter wiki --domain example.backlog.jp --projectIdOrKey PROJECT_KEY -
 
 ## フラグ
 
-[共通のフラグ](./#共通のフラグ) だけを使います。
+[共通のフラグ](./#common-flags) だけを使います。
 
 ## メモ
 

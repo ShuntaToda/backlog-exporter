@@ -10,18 +10,24 @@ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY 
 
 ## フラグ
 
-[共通のフラグ](./#共通のフラグ) に加えて次を使えます。
+[共通のフラグ](./#common-flags) に加えて次を使えます。
 
 | フラグ               | 説明                                                               |
 | -------------------- | ------------------------------------------------------------------ |
 | `--statusId`         | 指定したステータス ID の課題だけを取得（カンマ区切りで複数指定可） |
-| `-m, --maxCount`     | 取得する課題の最大数（既定値 5000）                                |
+| `-m, --maxCount`     | 既定値 5000。下の注意を見てください                                |
 | `--issueKeyFileName` | ファイル名を課題キーにする                                         |
 | `--issueKeyFolder`   | 課題キーごとにフォルダを作る                                       |
 
-## ファイル名とフォルダ
+## 取得する件数 {#max-count}
 
-`--issueKeyFileName` と `--issueKeyFolder` は組み合わせて使えます。指定した値は `backlog-settings.json` に保存され、以降の `update` でも同じ形で書き出します。
+::: warning `--maxCount` について
+現在の実装では、`--maxCount` は 1 回の API 呼び出しで取る件数（最大 100）にしか効かず、取得する課題の総数は制限されません。課題はいつも全件取得します。
+:::
+
+## ファイル名とフォルダ {#file-naming}
+
+`--issueKeyFileName` と `--issueKeyFolder` は組み合わせて使えます。`issue` / `all` で指定した値は `backlog-settings.json` に保存され、以降の `update` と `prune` でも同じ形として扱います。形を変えたいときは `update` ではなく `issue` / `all` でエクスポートし直してください（[update の注意](./update#format-flags)）。
 
 ```sh
 # PROJECT-123.md のように課題キーをファイル名にする
@@ -37,11 +43,8 @@ backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY 
 # ステータス ID 1・2・3 の課題だけ
 backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --statusId 1,2,3
 
-# 最大 10000 件まで取得
-backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --maxCount 10000
-
 # 添付ファイルも一緒に
 backlog-exporter issue --domain example.backlog.jp --projectIdOrKey PROJECT_KEY --downloadAttachments
 ```
 
-書き出される内容は [出力形式](../reference/output-format#課題) を見てください。カスタム属性・コメント・親課題・子課題も含まれます。
+書き出される内容は [出力形式](../reference/output-format#issue) を見てください。カスタム属性・コメント・親課題・子課題も含まれます。

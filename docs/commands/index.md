@@ -12,7 +12,7 @@
 | [`logout`](./login#logout) | `login` で保存したログイン情報を削除                   |
 | `help`                     | ヘルプを表示（`backlog-exporter help <コマンド>`）     |
 
-## 共通のフラグ
+## 共通のフラグ {#common-flags}
 
 エクスポートするコマンド（`all` / `issue` / `wiki` / `document`）で共通です。
 
